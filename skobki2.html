@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Скобки: неделя силы</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+<style>
+:root{--bg:#efe9dc;--panel:#fff;--ink:#16162a;--line:#16162a;--accent:#e0a100;--good:#1b8a3a;--bad:#c0262d;--soul:#e0243a;--muted:#5a5a70;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08080f;--panel:#000;--ink:#fff;--line:#fff;--accent:#ffd93b;--good:#5cf07a;--bad:#ff5c5c;--soul:#ff2a3d;--muted:#9a9ab0}}
+:root[data-theme="dark"]{--bg:#08080f;--panel:#000;--ink:#fff;--line:#fff;--accent:#ffd93b;--good:#5cf07a;--bad:#ff5c5c;--soul:#ff2a3d;--muted:#9a9ab0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Courier New",ui-monospace,monospace;font-size:16px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.ps,h1{font-family:"Press Start 2P","Courier New",monospace;line-height:1.6}
+h1{font-size:clamp(14px,4vw,20px);margin:6px 0}
+.box{background:var(--panel);border:4px solid var(--line);padding:14px;margin:12px 0}
+.muted{color:var(--muted)}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--panel);border:3px solid var(--line);padding:10px 14px;cursor:pointer;min-height:44px}
+button:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.4;cursor:default}
+.primary{background:var(--accent);color:#000;border-color:var(--accent)}
+.primary:hover:not(:disabled){color:#000;filter:brightness(1.1)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.day{text-align:left;line-height:1.6}.day .ps{font-size:10px}
+.day.now{border-color:var(--accent)}.st{color:var(--accent)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:520px){.rules{grid-template-columns:1fr}}
+.top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.top .ps{font-size:10px;text-align:center}
+.stage{position:relative;height:210px;border:4px solid var(--line);background:var(--panel);overflow:hidden}
+#mon{position:absolute;right:8%;bottom:12px}
+#mon svg{animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-7px)}}
+#hero{position:absolute;left:3%;bottom:12px}#hero svg{display:block}#soul{position:absolute;left:7%;bottom:140px;width:28px;height:24px}#soul svg{width:28px;height:24px}.cast{animation:cast .4s}@keyframes cast{50%{transform:translateY(-12px)}}.ab{display:inline-flex;flex-direction:column;align-items:center;width:84px;padding:6px 2px;margin:3px;border:3px solid var(--muted);font-size:20px;text-align:center}.ab small{font-size:10px;line-height:1.2}.ab.on{border-color:var(--accent)}.ach{margin-top:6px;font-size:14px}
+#hp{position:absolute;right:8%;top:10px;width:150px;height:14px;border:3px solid var(--line)}
+#hpi{display:block;height:100%;width:100%;background:var(--good);transition:width .4s}
+.hit{animation:hit .5s}
+@keyframes hit{0%,100%{transform:none}20%{transform:translateX(12px);filter:brightness(3)}40%{transform:translateX(-12px)}60%{transform:translateX(7px);filter:brightness(3)}}
+.die{animation:die .9s forwards}
+@keyframes die{to{opacity:0;transform:scale(.2) rotate(40deg)}}
+.shot{position:absolute;bottom:44px;left:14%;width:16px;height:16px;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:shot .45s linear both}
+@keyframes shot{to{left:66%}}
+.bul{position:absolute;top:-16px;width:10px;height:10px;background:var(--ink);animation:fall .7s linear forwards}
+@keyframes fall{to{top:210px}}
+.ouch{animation:ouch .7s}
+@keyframes ouch{20%,60%{transform:translateX(-8px);opacity:.3}40%,80%{transform:translateX(8px);opacity:1}}
+.expr{font-size:clamp(22px,6vw,34px);font-weight:700;text-align:center;padding:12px 4px;word-break:break-word}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{font-size:clamp(16px,4.6vw,22px)}
+.good{border-color:var(--good)!important;color:var(--good)!important}
+.bad{border-color:var(--bad)!important;color:var(--bad)!important}
+.slots{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.slot{display:flex;align-items:center;gap:4px;font-size:24px;font-weight:700}
+.sgn{width:48px;font-size:24px;padding:4px}
+.fb{min-height:3.2em;margin-top:10px;line-height:1.5}
+.demo{display:flex;flex-wrap:wrap;gap:.3em;justify-content:center;align-items:center;font-size:clamp(26px,8vw,40px);font-weight:700;padding:16px 4px}
+.demo>span{display:inline-block;max-width:3em;overflow:hidden;white-space:nowrap;transition:all .5s}
+.demo .gone{max-width:0;opacity:0;margin:0 -.15em}
+.flip{animation:flip .6s}
+@keyframes flip{50%{transform:scaleY(0)}}
+.stars{font-size:40px;color:var(--accent);text-align:center;letter-spacing:6px}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style></head><body><div class="wrap">
+<section id="map">
+<div class="top"><h1>Скобки: неделя силы</h1><button id="snd">Звук: вкл</button></div>
+<div class="box"><p>7 дней, в день один бой с монстром: 8 примеров, примерно 5–6 минут. Правильный ответ ранит монстра, ошибка не страшна: подскажем правило и дадим новый пример. Первые два примера дня — повторение прошлого.</p></div>
+<div class="rules"><div class="box"><b class="ps" style="font-size:11px">Перед скобкой «+»</b><p>Скобки пропадают, знаки внутри <b>не меняются</b>.<br>5 + (3 − 2) = 5 + 3 − 2</p></div>
+<div class="box"><b class="ps" style="font-size:11px">Перед скобкой «−»</b><p>Скобки пропадают, <b>все знаки внутри меняются</b>.<br>5 − (3 − 2) = 5 − 3 + 2</p></div></div>
+<div class="box" id="herobox"></div><div class="days" id="days"></div>
+</section>
+<section id="lesson" hidden></section>
+<section id="game" hidden>
+<div class="top"><button id="quit">←</button><div class="ps" id="dtitle"></div><div id="cnt"></div></div>
+<div class="stage" id="stage"><div id="hp"><i id="hpi"></i></div><div id="mon"></div><div id="hero"></div><div id="soul"></div></div>
+<div class="box" id="say"></div>
+<div class="box"><div id="prompt" class="muted"></div><div class="expr" id="expr"></div><div id="ans"></div><div class="fb" id="fb"></div><div style="text-align:center"><button id="nx" class="primary" hidden>Дальше ▶</button></div></div>
+</section>
+<section id="win" hidden></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),M='\u2212',R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)],shuffle=a=>a.sort(()=>Math.random()-.5);
+const DAYS=[
+{t:'Плюс перед скобкой',n:'Слизень Плюс',sp:'slime',c:'#4cc9f0',dk:'#1b6f8f',rule:'Плюс перед скобкой: скобки просто исчезают, а знаки внутри остаются прежними.',say:'Буль-буль! Мои скобки тебя запутают!'},
+{t:'Минус перед скобкой',n:'Призрак Минус',sp:'ghost',c:'#d0c4ff',dk:'#6a5acd',rule:'Минус перед скобкой: скобки исчезают, а каждый знак внутри меняется на противоположный: «+» на «−», «−» на «+».',say:'Уууу! Я переверну все твои знаки!'},
+{t:'Плюс и минус',n:'Летучка Микс',sp:'bat',c:'#b565d9',dk:'#5b2a7a',rule:'Сначала смотри на знак перед скобкой. «+» — ничего не меняем. «−» — меняем все знаки внутри.',say:'Пи-пи! Я то плюс, то минус, поймай меня!'},
+{t:'Буквы и плюс',n:'Робот Икс',sp:'robot',c:'#9aa5b1',dk:'#455060',rule:'С буквами всё так же! x и 5 — просто слагаемые. Плюс перед скобкой: знаки внутри остаются.',say:'ВЫЧИСЛЯЮ... ИКС. ТЫ НЕ СПРАВИШЬСЯ.'},
+{t:'Буквы и минус',n:'Тень Игрек',sp:'ghost',c:'#ffb347',dk:'#a35b00',rule:'Минус и буквы: −(2x − 3) = −2x + 3. Меняем знак у каждого слагаемого, и у букв, и у чисел.',say:'Я тень скобок. Знаки меня боятся!'},
+{t:'Две скобки',n:'Двойняшка-Скобка',sp:'bat',c:'#7bd67b',dk:'#2d7a2d',rule:'Две скобки подряд: раскрывай каждую по её собственному знаку, по очереди слева направо.',say:'Нас двое, а ты один! Хи-хи!'},
+{t:'Финальный босс',n:'Король Скобок',sp:'robot',c:'#ffd93b',dk:'#a37b00',rule:'Финальный бой! Числа, буквы, одна или две скобки. Ты уже знаешь оба правила!',say:'Я КОРОЛЬ СКОБОК! ПОКАЖИ, НА ЧТО ТЫ СПОСОБЕН!',boss:1}];
+const SP={slime:['............','............','....dddd....','...dbbbbd...','..dbbbbbbd..','.dbbwkbwkbd.','.dbbbbbbbbd.','.dbbbkkbbbd.','.dbbbbbbbbd.','dbbbbbbbbbbd','dddddddddddd','............'],
+ghost:['....dddd....','..ddbbbbdd..','.dbbbbbbbbd.','.dbbwwbwwbd.','.dbbwkbwkbd.','.dbbbbbbbbd.','.dbbbkkkbbd.','.dbbbbbbbbd.','.dbbbbbbbbd.','.dbdbbdbbdbd','.d.dbd.dbd.d','............'],
+bat:['d..........d','dd...dd...dd','dbd.dbbd.dbd','dbbddbbddbbd','dbbbbbbbbbbd','.dbbwkbwkbd.','..dbbbbbbd..','..dbbwwbbd..','...dbbbbd...','....dddd....','............','............'],
+robot:['.....dd.....','.....kk.....','..dddddddd..','..dbbbbbbd..','..dbwwbwwd..','..dbwkbwkd..','..dbbbbbbd..','..dbkkkkbd..','..dddddddd..','.dbbdbbdbbd.','.dbbdbbdbbd.','..dd....dd..']};
+function sprite(D){const p={b:D.c,d:D.dk,w:'#fff',k:'#111'};let r='';SP[D.sp].forEach((row,y)=>[...row].forEach((ch,x)=>{if(p[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${p[ch]}"/>`}));
+const crown=D.boss?'<path d="M3 0L3-2L4.5-1L6-3L7.5-1L9-2L9 0Z" fill="#ffd93b"/>':'';
+return `<svg viewBox="0 -3 12 15" width="${D.boss?170:140}" height="${D.boss?212:175}" shape-rendering="crispEdges">${r}${crown}</svg>`}
+const HEART='<svg viewBox="0 0 7 6" width="42" height="36" shape-rendering="crispEdges" style="fill:var(--soul)"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>';
+const AB=[{n:'Плюс-луч',i:'✨',c:'#4cc9f0',d:'Плюс перед скобкой: знаки остаются. Твой луч летит ровно.'},
+{n:'Минус-щит',i:'🛡️',c:'#a99bff',d:'Минус перед скобкой: все знаки внутри переворачиваются. Щит отражает удары.'},
+{n:'Зеркальный удар',i:'🪞',c:'#c77dff',d:'Ты чувствуешь, когда знак надо менять, а когда нет.'},
+{n:'Икс-вспышка',i:'⚡',c:'#ffe066',d:'Буквы тебя больше не пугают: они такие же слагаемые.'},
+{n:'Теневой шаг',i:'🌑',c:'#ff9f45',d:'Минус и буквы вместе: ты видишь знаки насквозь.'},
+{n:'Парные клинки',i:'⚔️',c:'#69e08a',d:'Две скобки подряд раскрываются по очереди, и ты знаешь как.'},
+{n:'Корона Мастера',i:'👑',c:'#ffd93b',d:'Ты победил Короля Скобок. Теперь скобки тебя слушаются!'}];
+const ACH=[['perfect','🌟','Безупречный день: 3 звезды'],['combo','🔥','Серия из 5 верных ответов'],['week','🏆','Все 7 дней пройдены']];
+const lvl=p=>AB.filter((_,i)=>p[i]).length;
+const HR=['...qqqq...','..qppppq..','.qppppppq.','.qpssssspq','.qpskssksq','.qpsssssq.','..qqrrqq..','.qpprrppq.','qppppppppq','qpppyypppq','.qppppppq.','.qpp..ppq.','.kkk..kkk.','.kk....kk.'];
+function hero(L){const P={p:'#7b5cf0',q:'#3b2a8a',s:'#f6c9a0',k:'#1a1a2e',r:'#e0243a',y:'#ffd93b'};let r='';HR.forEach((row,y)=>[...row].forEach((ch,x)=>{if(P[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[ch]}"/>`}));
+return `<svg viewBox="0 -3 10 17" width="70" height="119" shape-rendering="crispEdges"${L>1?` style="filter:drop-shadow(0 0 ${2+L}px ${AB[L-1].c})"`:''}>${r}${L>=7?'<path d="M2 0L2-2L4-1L5-3L6-1L8-2L8 0Z" fill="#ffd93b"/>':''}</svg>`}
+const fmtTerms=ts=>ts.map((t,i)=>(t.s<0?(i?' '+M+' ':M):(i?' + ':''))+t.t).join('');
+const fmtEls=els=>els.map((e,i)=>(e.s<0?(i?' '+M+' ':M):(i?' + ':''))+(e.g?'('+fmtTerms(e.g)+')':e.t)).join('');
+function flat(els,mode){const o=[];els.forEach(e=>{if(!e.g){o.push({...e});return}e.g.forEach((x,i)=>{let s=e.s*x.s;if(mode==1)s=x.s;if(mode==2)s=(i?1:e.s)*x.s;if(mode==3)s=-e.s*x.s;o.push({s,t:x.t})})});return o}
+const val=a=>a.reduce((s,x)=>s+x.s*Number(x.t),0);
+function gen(d,g){const vars=d>=3,v=pick(['x','a','y','b','k','m','n','t']);
+const term=()=>vars?pick([''+R(2,9),R(2,5)+v,v,R(2,9)+v,R(3,15)+v,R(2,12)+v,''+R(3,25)]):''+R(3,35);
+const sf=[()=>1,()=>-1,()=>pick([1,-1]),()=>1,()=>-1,()=>pick([1,-1]),()=>pick([1,-1])][d];
+const els=[{s:(d>=4&&Math.random()<.25)?-1:1,t:vars?pick([R(2,5)+v,v,''+R(2,9)]):''+R(15,90)}];
+const k=g||((d==5||(d==6&&Math.random()<.6))?2:1);
+for(let i=0;i<k;i++){const n=d<2?R(2,3):R(3,4),gr=[];for(let j=0;j<n;j++)gr.push({s:pick([1,-1]),t:term()});els.push({s:(i&&d>=5)?pick([1,-1]):sf(),g:gr})}if(d>=2&&Math.random()<.6)els.push({s:pick([1,-1]),t:term()});
+return{els,res:flat(els,0),vars,d}}
+function explain(t){const gs=t.els.filter(e=>e.g).map(e=>e.s);let h='';
+if(gs.includes(-1))h+='Перед скобкой «'+M+'»: у каждого слагаемого внутри знак меняется на противоположный.<br>';
+if(gs.includes(1))h+='Перед скобкой «+»: знаки внутри остаются как были.<br>';
+if(!t.vars){const v=val(t.res);h+=`Проверка числами: ${fmtEls(t.els)} = ${v} и ${fmtTerms(t.res)} = ${v}`}return h}
+const store={get(){try{return JSON.parse(localStorage.getItem('skobki-v1'))||{}}catch(e){return{}}},set(o){try{localStorage.setItem('skobki-v1',JSON.stringify(o))}catch(e){}}};
+let AC,snd=true;
+function beep(f,d){if(!snd)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.05;o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+$('#snd').onclick=e=>{snd=!snd;e.target.textContent='Звук: '+(snd?'вкл':'выкл')};
+function show(id){['map','lesson','game','win'].forEach(s=>$('#'+s).hidden=s!==id);scrollTo(0,0)}
+function showMap(){const p=store.get(),nxt=DAYS.findIndex((_,i)=>!p[i]);
+$('#days').innerHTML=DAYS.map((d,i)=>`<button class="day${i==nxt?' now':''}" data-i="${i}"><span class="ps">День ${i+1}</span><br>${d.t}<br><span class="st">${p[i]?'★'.repeat(p[i])+'☆'.repeat(3-p[i]):(i==nxt?'▶ сегодня':'·')}</span></button>`).join('');const L=lvl(p),a=p.a||{};$('#herobox').innerHTML=`<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><div>${hero(L)}</div><div style="flex:1;min-width:220px"><div class="ps" style="font-size:12px">Крис · способностей: ${L}/7</div><div>${AB.map((x,i)=>`<span class="ab${p[i]?' on':''}">${p[i]?x.i:'🔒'}<small>${p[i]?x.n:'???'}</small></span>`).join('')}</div><div class="ach">${ACH.map(x=>a[x[0]]?x[1]+' '+x[2]:'').filter(Boolean).join('<br>')||'<span class="muted">Ачивки появятся после первого боя.</span>'}</div></div></div>`;show('map')}
+$('#days').onclick=e=>{const b=e.target.closest('.day');if(b)lesson(+b.dataset.i)};
+let S={};
+function lesson(d){const D=DAYS[d],t=gen(d<5?d:(d==5?2:4),1),e=t.els[0],g=t.els[1];
+const sgt=(s,i)=>s<0?M:(i?'+':'');
+$('#lesson').innerHTML=`<div class="box"><div class="ps" style="font-size:12px">День ${d+1}: ${D.t}</div><p>${D.rule}</p>
+<div class="demo" id="demo"><span>${e.s<0?M:''}${e.t}</span><span id="gs">${sgt(g.s,1)}</span><span class="br">(</span>${g.g.map((x,i)=>`<span class="sg ${sgt(x.s,i)?'':'gone'}">${sgt(x.s,i)}</span><span>${x.t}</span>`).join('')}<span class="br">)</span></div>
+<p id="cap" class="muted">Нажми кнопку и смотри, что случится со знаками.</p>
+<button id="go">Раскрыть скобки ✨</button> <button id="fight" class="primary">В бой! ⚔</button> <button id="back">← Карта</button></div>`;
+$('#go').onclick=()=>{beep(520,.1);$('#gs').classList.add('gone');document.querySelectorAll('#demo .br').forEach(b=>b.classList.add('gone'));
+document.querySelectorAll('#demo .sg').forEach((s,i)=>{const ns=g.s*g.g[i].s;s.classList.remove('gone');if(g.s<0)s.classList.add('flip');setTimeout(()=>s.textContent=ns<0?M:'+',g.s<0?300:0)});
+$('#cap').innerHTML=g.s<0?'Перед скобкой был «'+M+'» — все знаки внутри поменялись!':'Перед скобкой был «+» — знаки остались такими же!';$('#go').disabled=true};
+$('#fight').onclick=()=>start(d);$('#back').onclick=showMap;show('lesson')}
+function start(d){const D=DAYS[d];S={d,q:[],c:0,m:0,combo:0,n:0,lock:false,maxc:0,L:lvl(store.get())};
+for(let i=0;i<8;i++)S.q.push(gen(i<2&&d>0?d-1:d));
+$('#mon').className='';$('#mon').innerHTML=sprite(D);$('#soul').innerHTML=HEART;$('#hero').innerHTML=hero(S.L);$('#hpi').style.width='100%';
+$('#dtitle').textContent=D.n;$('#say').innerHTML='<b>'+D.n+':</b> '+D.say;show('game');nextTask()}
+function nextTask(){if(S.c>=8)return win();const t=S.t=S.q.shift()||gen(S.d);S.kind=S.n%2?'build':'pick';S.n++;S.lock=false;
+$('#nx').hidden=true;$('#fb').innerHTML='';$('#cnt').textContent=S.c+'/8';$('#expr').textContent=fmtEls(t.els);
+if(S.kind=='pick'){$('#prompt').textContent='Выбери, что получится после раскрытия скобок:';
+const c=fmtTerms(t.res),set=new Set([c]);[1,2,3].forEach(m=>set.add(fmtTerms(flat(t.els,m))));
+let k=0;while(set.size<4&&k++<30){const r=t.res.map(x=>({...x}));r[R(0,r.length-1)].s*=-1;set.add(fmtTerms(r))}
+$('#ans').innerHTML='<div class="opts">'+shuffle([...set]).map(o=>`<button class="opt">${o}</button>`).join('')+'</div>';
+$('#ans').onclick=e=>{const b=e.target.closest('.opt');if(!b||S.lock)return;const ok=b.textContent==c;
+document.querySelectorAll('.opt').forEach(x=>{if(x.textContent==c)x.classList.add('good')});if(!ok)b.classList.add('bad');resolve(ok)}}
+else{$('#prompt').textContent='Расставь знаки после раскрытия скобок (нажимай на «?»):';S.sg=t.res.map(()=>0);
+$('#ans').innerHTML='<div class="slots">'+t.res.map((x,i)=>`<div class="slot"><button class="sgn" data-i="${i}">?</button><span>${x.t}</span></div>`).join('')+'</div><p style="text-align:center"><button id="chk" class="primary" disabled>Проверить</button></p>';
+$('#ans').onclick=e=>{if(S.lock)return;const b=e.target.closest('.sgn');
+if(b){const i=+b.dataset.i;S.sg[i]=S.sg[i]==1?-1:1;b.textContent=S.sg[i]>0?'+':M;beep(300,.04);$('#chk').disabled=S.sg.includes(0)}
+else if(e.target.id=='chk'){let ok=true;document.querySelectorAll('.sgn').forEach((x,i)=>{const r=S.sg[i]==t.res[i].s;if(!r)ok=false;x.classList.add(r?'good':'bad')});resolve(ok)}}}}
+function fx(cls,n,f){const st=$('#stage');for(let i=0;i<n;i++){const e=document.createElement('i');e.className=cls;if(f)f(e,i);st.appendChild(e);setTimeout(()=>e.remove(),1000)}}
+function resolve(ok){S.lock=true;const t=S.t,last=ok&&S.c+1>=8;
+if(ok){S.c++;S.combo++;beep(660,.1);setTimeout(()=>beep(880,.1),100);S.maxc=Math.max(S.maxc,S.combo);const L=S.L;fx('shot',L>=4?2:1,(e,i)=>{e.style.width=e.style.height=(16+L*2)+'px';if(L){e.style.background=AB[L-1].c;e.style.boxShadow='0 0 14px '+AB[L-1].c}if(i)e.style.bottom='70px';e.style.animationDelay=i*.12+'s'});$('#hero').classList.add('cast');setTimeout(()=>$('#hero').classList.remove('cast'),450);
+setTimeout(()=>{$('#mon').classList.add('hit');$('#hpi').style.width=((8-S.c)/8*100)+'%';setTimeout(()=>{$('#mon').classList.remove('hit');if(last)$('#mon').classList.add('die')},520)},430);
+$('#fb').innerHTML='<b class="good" style="border:0">'+pick(['Точно в цель!','Чисто!','Так держать!','Отлично!','Попал!'])+(S.combo>=3?' Серия: '+S.combo+' подряд!':'')+'</b>'+(t.vars?'':'<br><span class="muted">'+explain(t).split('<br>').pop()+'</span>')}
+else{S.m++;S.combo=0;beep(150,.3);fx('bul',6,(e,i)=>{e.style.left=(5+i*4)+'%';e.style.animationDelay=i*.07+'s'});['#soul','#hero'].forEach(q=>{$(q).classList.add('ouch');setTimeout(()=>$(q).classList.remove('ouch'),700)});
+S.q.push(gen(S.d));$('#fb').innerHTML='<b class="bad" style="border:0">Почти! Ничего страшного.</b><br>'+explain(t)+'<br>Правильно: <b>'+fmtTerms(t.res)+'</b>'}
+$('#cnt').textContent=S.c+'/8';const nx=$('#nx');nx.hidden=false;nx.textContent=last?'Победа ▶':'Дальше ▶';nx.onclick=nextTask}
+function win(){const st=S.m==0?3:S.m<=2?2:1,p=store.get(),first=!p[S.d];p[S.d]=Math.max(p[S.d]||0,st);p.a=p.a||{};if(st==3)p.a.perfect=1;if(S.maxc>=5)p.a.combo=1;if(DAYS.every((_,i)=>p[i]))p.a.week=1;store.set(p);const A=AB[S.d];beep(523,.12);setTimeout(()=>beep(659,.12),130);setTimeout(()=>beep(784,.25),260);
+const d=S.d,last=d==6;
+$('#win').innerHTML=`<div class="box"><div class="ps" style="font-size:13px;text-align:center">${last?'Ты — Мастер скобок!':'Монстр побеждён!'}</div><div class="stars">${'★'.repeat(st)+'☆'.repeat(3-st)}</div>${first?`<div class="box" style="text-align:center;border-color:var(--accent)"><div class="ps" style="font-size:11px">Новая способность!</div><div style="font-size:40px">${A.i}</div><b>${A.n}</b><p>${A.d}</p><div style="display:flex;justify-content:center">${hero(lvl(p))}</div></div>`:''}
+<p style="text-align:center">${DAYS[d].n} повержен. Ошибок: ${S.m}. ${st==3?'Без единой ошибки — блестяще!':'Ошибки — это тренировка: теперь правило запомнится лучше.'}</p>
+<p class="box"><b>Запомни:</b> ${DAYS[d].rule}</p>
+<p style="text-align:center">${last?'Ты прошёл всю неделю. Можно переигрывать любой день, чтобы получить три звезды!':'Завтра — следующий монстр. Хватит на сегодня!'}</p>
+<p style="text-align:center"><button id="again">Ещё раз</button> <button id="tomap" class="primary">На карту</button></p></div>`;
+$('#again').onclick=()=>start(d);$('#tomap').onclick=showMap;show('win')}
+$('#quit').onclick=showMap;
+showMap();
+</script></body></html>

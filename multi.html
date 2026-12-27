@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffe9f1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Плюшевая лавка: таблица умножения</title>
+<style>
+:root{
+  --bg1:#ffe9f1; --bg2:#e4f0ff; --ink:#3b2a4a; --soft:#7a6a8a;
+  --pink:#ff7aa8; --mint:#4fd1a5; --sun:#ffc94d; --sky:#6aa8ff; --card:#fffaf5; --line:#f1d9c8;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg1:#2b2140; --bg2:#1d2a47; --ink:#fdf3ff; --soft:#c5b4dc; --card:#3a2d55; --line:#5a4a7a;}
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Trebuchet MS","Comic Sans MS","Segoe UI",system-ui,sans-serif;
+  color:var(--ink);
+  background:linear-gradient(160deg,var(--bg1),var(--bg2)) fixed;
+  display:flex;flex-direction:column;align-items:center;padding:16px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overscroll-behavior:none;
+  padding-top:max(16px,env(safe-area-inset-top));padding-bottom:max(16px,env(safe-area-inset-bottom));
+}
+#app{width:100%;max-width:560px}
+h1{font-size:30px;margin:6px 0 4px;text-align:center;line-height:1.1}
+p.sub{margin:0 0 14px;text-align:center;color:var(--soft);font-size:16px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px;margin-bottom:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-weight:700}
+.pill{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:6px 14px;font-size:17px}
+.mascot{font-size:84px;text-align:center;line-height:1;animation:float 3s ease-in-out infinite}
+.mascot.hop{animation:hop .5s}
+.mascot.shake{animation:shake .4s}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes hop{30%{transform:translateY(-26px) scale(1.15)}}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.name{text-align:center;color:var(--soft);font-size:15px;margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:56px;border:0;border-radius:20px;padding:14px;font-size:20px;font-weight:700;color:#fff;background:var(--pink);box-shadow:0 5px 0 rgba(0,0,0,.18);transition:transform .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.btn.mint{background:var(--mint)} .btn.sky{background:var(--sky)} .btn.sun{background:var(--sun);color:#4a3200}
+.btn.wide{width:100%;margin-top:10px}
+.tbl{position:relative;background:var(--card);border:3px solid var(--line);border-radius:20px;padding:14px 4px;font-size:24px;font-weight:700}
+.tbl:active{transform:scale(.96)}
+.tbl small{display:block;font-size:12px;color:var(--soft);font-weight:400;margin-top:2px}
+.tbl.done::after{content:"⭐";position:absolute;top:-8px;right:-4px;font-size:20px}
+.q{font-size:56px;font-weight:800;text-align:center;margin:8px 0 14px;letter-spacing:1px}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ans button{min-height:88px;background:var(--card);border:3px solid var(--line);border-radius:22px;padding:18px 0;font-size:34px;font-weight:800}
+.ans button:active{transform:scale(.96)}
+.ans button.ok{background:var(--mint);border-color:var(--mint);color:#fff}
+.ans button.bad{background:#ffb4b4;border-color:#ff8a8a;color:#5a1a1a}
+.bar{height:14px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--sun));border-radius:99px;transition:width .3s}
+.msg{min-height:52px;text-align:center;font-size:18px;font-weight:700;margin-top:12px}
+.msg.hint{font-weight:400;font-size:17px}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.toy{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px 2px;text-align:center}
+.toy b{display:block;font-size:40px;font-weight:400;line-height:1.1}
+.toy span{font-size:11px;color:var(--soft);display:block;line-height:1.15;padding:0 2px}
+.pic{width:1em;height:1em;object-fit:contain;vertical-align:middle}
+.toy.lock b{filter:brightness(0) opacity(.25)}
+.toy.sel{border-color:var(--pink)}
+.link{background:none;border:0;color:var(--soft);font-size:16px;text-decoration:underline;display:block;margin:6px auto}
+.big{font-size:26px;font-weight:800;text-align:center;margin:6px 0}
+.confetti{position:fixed;top:-30px;font-size:28px;pointer-events:none;animation:fall 1.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.8}}
+#tools{width:100%;max-width:560px;display:flex;justify-content:flex-end;gap:8px;margin-bottom:6px}
+.tool{background:var(--card);border:3px solid var(--line);border-radius:999px;padding:8px 14px;font-size:16px;font-weight:700;min-height:44px}
+.tool.off{opacity:.45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="tools"></div>
+<div id="app"></div>
+<script>
+const TOYS=[
+["🐰","Крош","krosh","Смешарики"],
+["🪲","Рыцарь","knight","Hollow Knight"],
+["💀","Санс","sans","Undertale"],
+["🎩","Ральзей","ralsei","Deltarune"],
+["🤍","Ори","ori","Ori"],
+["🩷","Розовый слайм","pink-slime","Slime Rancher"],
+["⛏️","Рыцарь с лопатой","shovel-knight","Shovel Knight"],
+["🧵","Хорнет","hornet","Hollow Knight / Silksong"],
+["🐷","Нюша","nyusha","Смешарики"],
+["🍝","Папирус","papyrus","Undertale"],
+["🐊","Сьюзи","susie","Deltarune"],
+["🧸","Нару","naru","Ori"],
+["🟡","Золотой слайм","gold-slime","Slime Rancher"],
+["🛡️","Рыцарь-щит","shield-knight","Shovel Knight"],
+["🦔","Ёжик","yozhik","Смешарики"],
+["🎭","Квиррел","quirrel","Hollow Knight"],
+["🐐","Ториэль","toriel","Undertale"],
+["♠️","Ланцер","lancer","Deltarune"],
+["🕷️","Гумо","gumo","Ori"],
+["✨","Фосфорный слайм","phosphor-slime","Slime Rancher"],
+["👻","Рыцарь-призрак","specter-knight","Shovel Knight"],
+["🐑","Бараш","barash","Смешарики"],
+["🧭","Шерма","sherma","Silksong"],
+["❤️","Фриск","frisk","Undertale"],
+["⚔️","Крис","kris","Deltarune"],
+["🪶","Ку","ku","Ori"],
+["🐱","Тигровый слайм","tabby-slime","Slime Rancher"],
+["⚗️","Рыцарь Чумы","plague-knight","Shovel Knight"],
+["🦌","Лосяш","losyash","Смешарики"],
+["🦗","Зот","zote","Hollow Knight"],
+["🌼","Флауи","flowey","Undertale"],
+["🐟","Андайн","undyne","Undertale"],
+["🦉","Совунья","sovunya","Смешарики"],
+["🐦","Кар-Карыч","kar-karych","Смешарики"],
+["🐧","Пин","pin","Смешарики"],
+["🐻","Копатыч","kopatych","Смешарики"]
+];
+/* Свои картинки: положи рядом с файлом папку toys с квадратными PNG (например toys/sans.png,
+   имя файла = третье поле в списке выше) и поставь USE_IMAGES=true. Нет картинки, покажется значок. */
+const USE_IMAGES=false;
+const face=t=>USE_IMAGES?`<img class="pic" src="toys/${t[2]}.png" alt="${t[1]}" onerror="this.outerHTML='${t[0]}'">`:t[0];
+const STEP=8; // звёзд на одну новую игрушку
+let save={stars:0,perfect:{},pick:0,music:true,sfx:true};
+try{const s=JSON.parse(localStorage.getItem("plush-mult")||"null");if(s)save=Object.assign(save,s)}catch(e){}
+const persist=()=>{try{localStorage.setItem("plush-mult",JSON.stringify(save))}catch(e){}};
+const unlocked=()=>Math.min(TOYS.length,1+Math.floor(save.stars/STEP));
+const $=document.getElementById("app");
+const rnd=n=>Math.floor(Math.random()*n);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const PRAISE=["Верно! 🎉","Отлично! ⭐","Так держать! 💪","Ты молодец! 🌟","Точно в цель! 🎯","Супер! 🚀"];
+
+/* ===== Звук и музыка (WebAudio, без файлов) ===== */
+const A={ctx:null,timer:null,next:0,step:0};
+const MA=[[72,76,79,76,72,76,79,0],[69,72,76,72,69,72,76,0],[65,69,72,69,65,69,72,0],[71,74,79,74,71,74,77,79]];
+const MB=[[79,0,76,79,84,0,79,0],[76,0,72,76,81,0,76,0],[77,0,72,77,81,0,77,0],[74,0,71,74,79,0,74,77]];
+const BASS=[48,45,41,43];
+const hz=n=>440*Math.pow(2,(n-69)/12);
+function tone(dest,t,n,dur,type,vol){
+  const o=A.ctx.createOscillator(),g=A.ctx.createGain();
+  o.type=type;o.frequency.value=hz(n);
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  o.connect(g);g.connect(dest);o.start(t);o.stop(t+dur+.05);
+}
+function audioInit(){
+  if(!A.ctx){
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    A.ctx=new C();
+    A.music=A.ctx.createGain();A.music.gain.value=.16;A.music.connect(A.ctx.destination);
+    A.sfx=A.ctx.createGain();A.sfx.gain.value=.5;A.sfx.connect(A.ctx.destination);
+  }
+  if(A.ctx.state!=="running")A.ctx.resume();
+  if(save.music)startMusic();
+}
+function startMusic(){
+  if(!A.ctx||A.timer)return;
+  A.step=0;A.next=A.ctx.currentTime+.1;
+  A.timer=setInterval(sched,100);
+}
+function stopMusic(){clearInterval(A.timer);A.timer=null}
+function sched(){
+  while(A.next<A.ctx.currentTime+.4){
+    const s=A.step%64,k=s%8,bar=Math.floor((s%32)/8),m=(s>=32?MB:MA)[bar][k];
+    if(m)tone(A.music,A.next,m,.2,"square",.5);
+    if(k%2===0)tone(A.music,A.next,BASS[bar]+(k%4===2?7:0),.38,"triangle",.9);
+    A.step++;A.next+=.2143;
+  }
+}
+const SEQ={
+  tap:[[76,0,.07]],
+  ok:[[72,0,.12],[76,.09,.12],[79,.18,.12],[84,.27,.25]],
+  bad:[[64,0,.18],[60,.16,.3]],
+  win:[[72,0,.15],[76,.12,.15],[79,.24,.15],[84,.36,.15],[79,.5,.12],[84,.62,.4]],
+  toy:[[76,0,.12],[79,.1,.12],[83,.2,.12],[88,.3,.4],[84,.5,.2],[88,.62,.5]]
+};
+function sfx(k){
+  if(!save.sfx||!A.ctx||A.ctx.state!=="running")return;
+  const t=A.ctx.currentTime;
+  SEQ[k].forEach(([n,o,d])=>tone(A.sfx,t+o,n,d,k==="bad"?"sine":"triangle",.7));
+}
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+function tools(){
+  document.getElementById("tools").innerHTML=
+   `<button class="tool ${save.music?"":"off"}" onclick="toggle('music')">🎵 Музыка</button>`+
+   `<button class="tool ${save.sfx?"":"off"}" onclick="toggle('sfx')">🔔 Звуки</button>`;
+}
+function toggle(k){
+  save[k]=!save[k];persist();tools();
+  if(k==="music"){save.music?audioInit():stopMusic()}
+  else if(save.sfx){audioInit();sfx("tap")}
+}
+document.addEventListener("pointerdown",e=>{
+  audioInit();
+  if(e.target.closest("button")&&!e.target.closest(".ans")&&!e.target.closest(".tool"))sfx("tap");
+});
+document.addEventListener("visibilitychange",()=>{
+  if(!A.ctx)return;
+  if(document.hidden){stopMusic();A.ctx.suspend()}
+  else if(save.music){A.ctx.resume();startMusic()}
+});
+document.addEventListener("keydown",e=>{
+  const i=+e.key;if(i>=1&&i<=4){const b=document.querySelectorAll(".ans button:not(:disabled)")[i-1];if(b)b.click()}
+});
+
+function home(){
+  const n=unlocked(), t=TOYS[Math.min(save.pick,n-1)];
+  let tb="";
+  for(let i=2;i<=10;i++)tb+=`<button class="tbl ${save.perfect[i]?"done":""}" onclick="start(${i})">×${i}<small>${save.perfect[i]?"без ошибок":"играть"}</small></button>`;
+  $.innerHTML=`
+  <h1>Плюшевая лавка</h1>
+  <p class="sub">Решай примеры, зарабатывай звёзды и собирай новых друзей!</p>
+  <div class="card"><div class="mascot">${face(t)}</div><div class="name">${t[1]} · ${t[3]}</div>
+  <div class="top" style="justify-content:center;margin:10px 0 0"><span class="pill">⭐ ${save.stars}</span><span class="pill">🧸 ${n} из ${TOYS.length}</span></div></div>
+  <div class="card"><div class="big">Выбери таблицу</div><div class="grid">${tb}</div>
+  <button class="btn sky wide" onclick="start(0)">🎲 Все таблицы вперемешку</button></div>
+  <button class="btn sun wide" style="margin-top:0" onclick="shelf()">🧸 Моя коллекция</button>`;
+}
+
+function shelf(){
+  const n=unlocked();
+  const items=TOYS.map((t,i)=>i<n
+    ?`<button class="toy ${i===save.pick?"sel":""}" onclick="pick(${i})"><b>${face(t)}</b><span>${t[1]}</span></button>`
+    :`<div class="toy lock"><b>${face(t)}</b><span>? ? ?</span></div>`).join("");
+  const left=n>=TOYS.length?"Ты собрал всю коллекцию! 🏆":`До следующей игрушки: ${STEP-(save.stars%STEP)} ⭐`;
+  $.innerHTML=`<h1>Моя коллекция</h1><p class="sub">${left}</p>
+  <div class="card"><div class="shelf">${items}</div></div>
+  <p class="sub">Нажми на игрушку, чтобы выбрать её помощником</p>
+  <button class="btn mint wide" onclick="home()">Назад</button>`;
+}
+function pick(i){save.pick=i;persist();shelf()}
+
+let G=null;
+function makeQ(t){
+  const a=t===0?2+rnd(9):t, b=2+rnd(9);
+  return rnd(2)?{a,b,retry:false}:{a:b,b:a,retry:false};
+}
+function start(t){
+  const qs=[],seen=new Set();
+  while(qs.length<10){const q=makeQ(t),k=q.a+"x"+q.b;if(!seen.has(k)||seen.size>=(t?9:70)){seen.add(k);qs.push(q)}}
+  G={t,qs,i:0,done:0,total:10,stars:0,mistakes:0,before:unlocked()};
+  ask();
+}
+function options(q){
+  const c=q.a*q.b,s=new Set([c]);
+  const tries=[q.a*(q.b+1),q.a*(q.b-1),(q.a+1)*q.b,(q.a-1)*q.b,c+10,c-10,c+1,c-1,c+2,c-2];
+  shuffle(tries);
+  for(const x of tries){if(s.size>=4)break;if(x>0)s.add(x)}
+  let k=3;while(s.size<4)s.add(c+k++);
+  return shuffle([...s]);
+}
+function ask(){
+  const q=G.qs[G.i];G.cur=q;
+  const t=TOYS[Math.min(save.pick,unlocked()-1)];
+  $.innerHTML=`
+  <div class="top"><button class="link" style="margin:0" onclick="home()">← Меню</button><span class="pill">⭐ ${G.stars}</span></div>
+  <div class="bar"><i style="width:${G.done/G.total*100}%"></i></div>
+  <div class="card"><div class="mascot" id="m">${face(t)}</div>
+  <div class="q">${q.a} × ${q.b} = ?</div>
+  <div class="ans">${options(q).map(v=>`<button onclick="answer(this,${v})">${v}</button>`).join("")}</div>
+  <div class="msg" id="msg"></div></div>`;
+}
+function fx(cls){const m=document.getElementById("m");if(!m)return;m.classList.remove("hop","shake");void m.offsetWidth;m.classList.add(cls)}
+function confetti(n){
+  const e=["⭐","🎉","💖","✨","🧸"];
+  for(let i=0;i<n;i++){const d=document.createElement("div");d.className="confetti";d.textContent=e[rnd(e.length)];
+    d.style.left=rnd(96)+"vw";d.style.animationDelay=(Math.random()*.5)+"s";document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+}
+function answer(btn,v){
+  const q=G.cur,c=q.a*q.b,msg=document.getElementById("msg");
+  const all=[...document.querySelectorAll(".ans button")];all.forEach(b=>b.disabled=true);
+  if(v===c){
+    btn.classList.add("ok");fx("hop");sfx("ok");buzz(30);
+    msg.textContent=PRAISE[rnd(PRAISE.length)];
+    G.done++;
+    if(!q.retry){G.stars++;save.stars++;persist()}
+    setTimeout(next,950);
+  }else{
+    btn.classList.add("bad");fx("shake");sfx("bad");buzz([60,40,60]);
+    all.find(b=>+b.textContent===c).classList.add("ok");
+    G.mistakes++;
+    const h=`${q.a} × ${q.b} = ${c}. Подсказка: ${q.a} × ${q.b-1} = ${q.a*(q.b-1)}, и ещё ${q.a}.`;
+    msg.className="msg hint";
+    msg.innerHTML=`Ничего страшного, так учимся! 💛<br>${h}<br><button class="btn mint wide" onclick="next()">Дальше</button>`;
+    G.qs.push({a:q.a,b:q.b,retry:true});G.total++;
+  }
+}
+function next(){
+  G.i++;
+  if(G.i>=G.qs.length)return finish();
+  ask();
+}
+function finish(){
+  const perfect=G.mistakes===0;
+  if(perfect&&G.t)save.perfect[G.t]=true;
+  persist();
+  const n=unlocked(),got=n>G.before,t=TOYS[n-1];
+  const line=perfect?"Ни одной ошибки! Ты настоящий мастер умножения!":G.mistakes<=2?"Почти идеально! Ты отлично справился!":"Ты не сдался, и это главное. Каждый раунд делает тебя сильнее!";
+  $.innerHTML=`<h1>Раунд пройден! 🎉</h1>
+  <div class="card"><div class="mascot">${face(got?t:TOYS[Math.min(save.pick,n-1)])}</div>
+  <div class="big">+${G.stars} ⭐</div><p class="sub" style="font-size:18px">${line}</p>
+  ${got?`<div class="big" style="color:var(--pink)">Новый друг: ${t[1]}!</div>`:`<p class="sub">Всего звёзд: ${save.stars}. До новой игрушки: ${STEP-(save.stars%STEP)} ⭐</p>`}</div>
+  <button class="btn wide" onclick="start(${G.t})">Ещё раунд</button>
+  <button class="btn sky wide" onclick="home()">В меню</button>`;
+  confetti(perfect||got?36:16);sfx(got?"toy":"win");buzz(got?[80,50,80,50,160]:[60,40,100]);
+}
+tools();home();
+</script>
+</body>
+</html>
